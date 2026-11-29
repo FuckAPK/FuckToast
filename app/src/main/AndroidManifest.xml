@@ -4,6 +4,7 @@
 
     <application
         android:allowBackup="true"
+        android:description="@string/app_desc"
         android:label="@string/app_name"
         tools:ignore="MissingApplicationIcon">
     </application>

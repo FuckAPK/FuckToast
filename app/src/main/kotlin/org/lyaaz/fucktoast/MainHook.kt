@@ -8,17 +8,18 @@ import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 class MainHook : XposedModule() {
 
     override fun onPackageReady(param: PackageReadyParam) {
+        if (!param.isFirstPackage()) return
         val classLoader = param.classLoader
         // mozilla.components.feature.prompts.dialog.FullScreenNotificationDialog
         runCatching {
             val dialogFragment = Class.forName(
                 "androidx.fragment.app.DialogFragment",
-                true,
+                false,
                 classLoader
             )
             val fragmentManager = Class.forName(
                 "androidx.fragment.app.FragmentManager",
-                true,
+                false,
                 classLoader
             )
             val showMethod = dialogFragment.getMethod("show", fragmentManager, String::class.java)
