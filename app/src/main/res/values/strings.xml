@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">Fuck Toast</string>
-    <string name="app_desc">Remove fullscreen toast from firefox</string>
+    <string name="app_desc">Remove fullscreen toast from Firefox and Chromium-based browsers</string>
 </resources>
